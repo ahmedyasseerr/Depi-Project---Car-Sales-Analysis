@@ -2,7 +2,8 @@
 
 [![DEPI Initiative](https://img.shields.io/badge/Initiative-DEPI-blue.svg)](https://depi.gov.eg/)
 [![Track](https://img.shields.io/badge/Track-Junior%20Data%20Analyst-orange.svg)](#)
-[![Tech Stack](https://img.shields.io/badge/Tools-Excel%20%7C%20SQL%20%7C%20Power%20BI-brightgreen.svg)](#)
+[![Tech Stack](https://img.shields.io/badge/Tools-Excel%20%7C%20MySQL%20%7C%20Power%20BI-brightgreen.svg)](#)
+[![Status](https://img.shields.io/badge/Status-Completed-success.svg)](#)
 
 ---
 
@@ -24,7 +25,7 @@ The primary objective is to analyze a comprehensive car sales dataset to uncover
 ## 🛠️ Technology Stack
 - **Data Collection & Auditing:** Microsoft Excel
 - **Data Cleaning & Preprocessing:** Microsoft Excel & Power Query
-- **Data Modeling & Storage:** Relational Database (SQL)
+- **Data Modeling & Storage:** MySQL (star schema)
 - **Data Calculation & Querying:** SQL & DAX (Power BI)
 - **Data Visualization:** Microsoft Power BI
 - **Version Control & Collaboration:** Git & GitHub
@@ -51,8 +52,10 @@ The primary objective is to analyze a comprehensive car sales dataset to uncover
 | **Phase 1: Planning** | Project proposal, task allocation, and documentation | Week 1 | Completed |
 | **Phase 2: Data Cleaning** | Cleaned dataset without nulls or invalid values | Week 2 | Completed |
 | **Phase 3: Database & SQL** | SQL tables, schema creation, and analytical queries | Week 3 | Completed |
-| **Phase 4: Power BI Dashboard** | Interactive multi-page Power BI dashboard | Week 4 | Upcoming |
-| **Phase 5: Final Review** | Data verification, presentation slides, and final delivery | Week 5 | Upcoming |
+| **Phase 4: Power BI Dashboard** | Interactive multi-page Power BI dashboard | Week 4 | Completed |
+| **Phase 5: Final Review** | Data verification, presentation slides, and final delivery | Week 5 | Completed |
+
+✅ **Project Status: Completed** — all phases are delivered.
 
 ---
 
@@ -65,19 +68,32 @@ Depi-Project---Car-Sales-Analysis/
 ├── 02-Excel-Analysis/
 │   └── Cleaned_Data.xlsx
 ├── 03-SQL-Scripts/
+│   ├── analytical_kpis.sql
 │   └── create_tables.sql
 ├── 04-PowerBI-Dashboard/
+│   └── Car_Sales_Dashboard.pbix
 ├── 05-Documentation/
 │   ├── Car_Sales_Project_Documentation.pdf
 │   ├── Data Collection and Auditing Summary.pdf
 │   ├── Data_Cleaning_Report.pdf
 │   ├── Project_Planning_and_Management.pdf
+│   ├── dax_measures_Documentation.md
 │   └── schema_diagram.svg
 ├── .gitignore
 └── README.md
 ```
 
+## 📈 Power BI Dashboard
+The dashboard (`04-PowerBI-Dashboard/Car_Sales_Dashboard.pbix`) connects to the `car_sales_dw` MySQL database and has three pages:
+- **Car Sales Overview:** Total Revenue, Average Price, Value Retention and Total Cars Sold cards, monthly revenue trend, top 10 makes by revenue, and Make / Year slicers.
+- **Market & Pricing Analysis:** cars sold by state, average price by model year, MoM revenue growth, and a make-level summary table.
+- **Vehicle Insights:** transmission mix, top colors, value retention gauge, mileage vs price by make, and average price by condition.
+
 ## 📊 Dataset Overview
 - **Dataset Title:** Vehicle Sales and Market Trends
 - **Total Records:** 558,195 raw transaction records, 231,502 records after cleaning
 - **Key Columns:** year, make, model, trim, body, transmission, vin, state, condition, odometer, color, interior, seller, mmr, sellingprice, saledate.
+
+## 🧩 Data Modeling Notes
+- **Condition scale fix:** In the cleaned dataset, 30,943 records store `condition` on a 1–5 scale while the rest use 11–49. During the MySQL load these values are multiplied by 10, so `condition_score` uses one 10–50 scale.
+- **Continuous calendar:** `dim_date` covers every day from 2014-01-01 to 2015-07-20 (566 days), so Power BI can mark it as a date table and time-intelligence measures such as MoM Growth work correctly.
