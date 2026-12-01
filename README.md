@@ -84,9 +84,10 @@ Depi-Project---Car-Sales-Analysis/
 ```
 
 ## 📈 Power BI Dashboard
-The dashboard (`04-PowerBI-Dashboard/Car_Sales_Dashboard.pbix`) connects to the `car_sales_dw` MySQL database and has three pages:
+The dashboard (`04-PowerBI-Dashboard/Car_Sales_Dashboard.pbix`) connects to the `car_sales_dw` MySQL database and has a Home page plus three analysis pages:
+- **Home:** project title, a short description, navigation buttons to each page, and the project team.
 - **Car Sales Overview:** Total Revenue, Average Price, Value Retention and Total Cars Sold cards, monthly revenue trend, top 10 makes by revenue, and Make / Year slicers.
-- **Market & Pricing Analysis:** cars sold by state, average price by model year, MoM revenue growth, and a make-level summary table.
+- **Market & Pricing Analysis:** top 10 states by cars sold, average price by model year, MoM revenue growth, and a make-level summary table.
 - **Vehicle Insights:** transmission mix, top colors, value retention gauge, mileage vs price by make, and average price by condition.
 
 ## 📊 Dataset Overview
