@@ -31,16 +31,16 @@ Description: Calculates the average selling price of all vehicles.
 Formula:
 
 MoM Growth KPI =
-VAR CurrentMonth = [Total Revenue KPI]
-VAR PreviousMonth =
+VAR CurrentRevenue = [Total Revenue KPI]
+VAR PreviousRevenue =
     CALCULATE(
         [Total Revenue KPI],
         PREVIOUSMONTH(dim_date[full_date])
     )
 RETURN
     DIVIDE(
-        CurrentMonth - PreviousMonth,
-        PreviousMonth,
+        CurrentRevenue - PreviousRevenue,
+        PreviousRevenue,
         0
     )
 
