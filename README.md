@@ -25,7 +25,7 @@ The primary objective is to analyze a comprehensive car sales dataset to uncover
 ## 🛠️ Technology Stack
 - **Data Collection & Auditing:** Microsoft Excel
 - **Data Cleaning & Preprocessing:** Microsoft Excel & Power Query
-- **Data Modeling & Storage:** MySQL (star schema)
+- **Data Modeling & Storage:** MySQL
 - **Data Calculation & Querying:** SQL & DAX (Power BI)
 - **Data Visualization:** Microsoft Power BI
 - **Version Control & Collaboration:** Git & GitHub
