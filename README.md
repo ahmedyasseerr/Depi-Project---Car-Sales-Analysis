@@ -73,6 +73,7 @@ Depi-Project---Car-Sales-Analysis/
 ├── 04-PowerBI-Dashboard/
 │   └── Car_Sales_Dashboard.pbix
 ├── 05-Documentation/
+│   ├── Car_Sales_Final_Project.pdf
 │   ├── Car_Sales_Project_Documentation.pdf
 │   ├── Data Collection and Auditing Summary.pdf
 │   ├── Data_Cleaning_Report.pdf
